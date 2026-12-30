@@ -49,7 +49,6 @@ public class NewYearScreensaver extends Activity {
                 FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER));
 
         surfaceView = new FitSurfaceView(this);
-        surfaceView.setVisibility(View.INVISIBLE);
         root.addView(surfaceView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER));
@@ -86,7 +85,6 @@ public class NewYearScreensaver extends Activity {
                 @Override
                 public void onPrepared(MediaPlayer mp) {
                     prepared = true;
-                    surfaceView.setVisibility(View.VISIBLE);
                     mp.start();
                 }
             });
@@ -94,7 +92,7 @@ public class NewYearScreensaver extends Activity {
                 @Override
                 public boolean onError(MediaPlayer mp, int what, int extra) {
                     Log.w(TAG, "video error " + what + "/" + extra);
-                    surfaceView.setVisibility(View.INVISIBLE);
+                    surfaceView.setVisibility(View.GONE);
                     poster.setVisibility(View.VISIBLE);
                     return true;
                 }
@@ -102,7 +100,7 @@ public class NewYearScreensaver extends Activity {
             player.prepareAsync();
         } catch (Exception e) {
             Log.w(TAG, "video unavailable, poster stays", e);
-            surfaceView.setVisibility(View.INVISIBLE);
+            surfaceView.setVisibility(View.GONE);
         }
     }
 
